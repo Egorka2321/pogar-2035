@@ -306,9 +306,9 @@ function legend(){
 function overview(){
   const sum = f => D.v.filter(f).reduce((a, v) => a + v.p, 0), cnt = f => D.v.filter(f).length;
   let body;
-  if (layer === "st") body = `<h2>Проект «Сигнал и укрытие»</h2><p class="note" style="margin-top:4px">Нажмите на село, чтобы увидеть его карточку.</p>
+  if (layer === "st") body = `<h2>П3 «Жизнь под защитой»</h2><p class="note" style="margin-top:4px">Нажмите на село, чтобы увидеть его карточку.</p>
     <div class="stats">${[1,2,3].map(s => `<div class="stat"><b style="color:${ST[s][1]}">${cnt(v => v.s === s && v.t !== "пгт")}</b><span>${s === 3 ? "села и Погар," : "сел"} в этапе ${s}, ${fmt(sum(v => v.s === s) / 1000, 1)} тыс. чел.</span></div>`).join("")}</div>
-    <p class="note">В ${cnt(v => v.s === 0)} малых селах (${fmt(sum(v => v.s === 0) / 1000, 1)} тыс. чел.) - старосты безопасности и SMS.</p>`;
+    <p class="note">В ${cnt(v => v.s === 0 && v.p > 0)} малых селах (${fmt(sum(v => v.s === 0) / 1000, 1)} тыс. чел.) - старосты безопасности и SMS.</p>`;
   else if (layer === "med") body = `<h2>ФАП и кадры</h2><div class="stats">
     <div class="stat"><b style="color:var(--grn)">${cnt(v => v.fap && medState(v)[0] === "Свой работник")}</b><span>пунктов со своим работником</span></div>
     <div class="stat"><b style="color:var(--amb)">${cnt(v => v.fap && v.t !== "пгт" && medState(v)[1] !== "var(--grn)")}</b><span>без своего работника или без данных</span></div>
