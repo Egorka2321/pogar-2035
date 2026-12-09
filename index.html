@@ -150,13 +150,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 <div id="swipe" aria-hidden="true"><div><svg id="ssvg"></svg><div class="lbl" id="slbl"></div></div></div>
 <div class="wrap">
 <h1>Погарский район 2035: карта проекта и сценарии</h1>
-<p class="sub">Дополнение к защите группы 3: карта района по данным OSM и досье, сценарии проекта оповещения и Погар до и после приоритета «Жилье для тех, кто работает».</p>
+<p class="sub">Дополнение к защите группы 3: карта района по данным OSM и досье, сценарии стратегии «Опорный центр», Погар 2035 (П1 «Дом рядом с работой»), села (П2 «Опорная сеть сел») и П3 «Жизнь под защитой».</p>
 <nav class="tabs" role="tablist">
 <a href="#karta" id="t-karta" role="tab">Карта района</a>
 <a href="#scenarii" id="t-scenarii" role="tab">Сценарии</a>
-<a href="#pogar" id="t-pogar" role="tab">Погар: П1</a>
+<a href="#pogar" id="t-pogar" role="tab">Погар 2035</a>
 <a href="#sela" id="t-sela" role="tab">Села: П2</a>
-<a href="#bezop" id="t-bezop" role="tab">Безопасность: П3</a>
+<a href="#bezop" id="t-bezop" role="tab">Жизнь под защитой: П3</a>
 </nav>
 
 <section id="v-karta">
@@ -178,31 +178,33 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 <section id="v-scenarii" hidden>
 <div class="presets" role="group" aria-label="Готовые сценарии">
 <button class="btn" data-p="plan">План команды</button>
-<button class="btn" data-p="noreg">Область не дала субсидию</button>
-<button class="btn" data-p="cost">Оборудование дороже</button>
-<button class="btn" data-p="bad">Убыль не замедлилась</button>
+<button class="btn" data-p="nokrst">Погар не включен в КРСТ</button>
+<button class="btn" data-p="cost">Цены выросли на 15%</button>
+<button class="btn" data-p="dem">Низкий спрос на участки</button>
+<button class="btn" data-p="out">Отток не замедлился</button>
 </div>
 <div class="grid">
 <div class="card">
-<div class="ctrl"><label for="loc">Местный бюджет <output id="o-loc"></output></label><input type="range" id="loc" min="0" max="8" step="0.1"><small>млн руб. в год, 2027-2030</small></div>
-<div class="ctrl"><label for="reg">Областная субсидия <output id="o-reg"></output></label><input type="range" id="reg" min="0" max="8" step="0.1"><small>млн руб. в год</small></div>
-<div class="ctrl"><label for="ent">Соглашения с предприятиями <output id="o-ent"></output></label><input type="range" id="ent" min="0" max="5" step="0.1"><small>млн руб. в год</small></div>
-<div class="ctrl"><label for="pt">Стоимость точки оповещения <output id="o-pt"></output></label><input type="range" id="pt" min="0.3" max="0.9" step="0.05"><small>млн руб., оборудование и монтаж</small></div>
-<div class="ctrl"><label for="dm">Изменение населения <output id="o-dm"></output></label><input type="range" id="dm" min="-2.5" max="0" step="0.1"><small>% в год с 2026 г.; инерция 2023-2025 гг.: -1,6%</small></div>
-<p class="note">Модель упрощенная: деньги идут сначала на старост и учения (1,2 млн в год), затем на этапы по порядку. Стоимость этапа = точки × цена + площадки школ и садов × 0,3 млн.</p>
+<div class="ctrl"><label for="rule">Бюджетное правило <output id="o-rule"></output></label><input type="range" id="rule" min="0" max="40" step="1"><small>млн руб. в год из прироста собственных доходов, 2027-2030; план 25 млн (21% прироста 2025 г.)</small></div>
+<div class="ctrl"><label for="reg">Доля области и федерации в П1 <output id="o-reg"></output></label><input type="range" id="reg" min="0" max="60" step="1"><small>план 60%; без КРСТ (дороги и сети) около 31%. Предприятия - 20%, район - остальное</small></div>
+<div class="ctrl"><label for="m2">Стоимость 1 м² жилья <output id="o-m2"></output></label><input type="range" id="m2" min="90287" max="120287" step="500"><small>руб.; норматив Минстроя Брянской обл., I кв. 2026 г.: 96 287</small></div>
+<div class="ctrl"><label for="dem">Заявок на один участок <output id="o-dem"></output></label><input type="range" id="dem" min="0.5" max="3" step="0.1"><small>меньше 1,5 - сигнал низкого спроса</small></div>
+<div class="ctrl"><label for="ret">Снижение оттока за счет П2 и П3 <output id="o-ret"></output></label><input type="range" id="ret" min="0" max="100" step="5"><small>чел. в год к 2035 г.; план 50 (треть от нынешних 146)</small></div>
+<p class="note">Модель упрощенная. Местный бюджет сначала идет на П3 (12,6 млн) и П2 (31,5 млн), остаток - на П1. В П1 по порядку: выкуп 8 квартир (8 × 45 м²), первый дом (16 × 50 м²), улицы и сети «Южного» с проектами планировки (81,5 млн), второй дом. Население: инерция (убыль от -285 до -300, миграция -150 чел. в год) плюс эффект П1 (семьи × 2,6) и П2-П3; в плане команды разрыв с инерцией к 2035 г. 1 000 чел.</p>
 </div>
 <div>
 <div class="card">
-<div style="color:var(--mut);font-weight:600">Охват уличным оповещением к 2030 г.</div>
+<div style="color:var(--mut);font-weight:600">Население района в 2035 г. (цель не меньше 24,5 тыс.)</div>
 <div class="big" id="cov"></div>
 <div class="bars" id="bars"></div>
+<div class="legend"><span><i style="background:var(--s3)"></i>Область и федерация</span><span><i style="background:var(--amb)"></i>Предприятия</span><span><i style="background:var(--acc)"></i>Местный бюджет</span></div>
 <div class="lights" id="lights"></div>
 <div class="trig" id="trig"></div>
 </div>
 <div class="card" style="margin-top:16px">
 <div style="font-weight:600">Население района, тыс. чел.</div>
 <div class="fig"><svg id="pop" aria-label="График населения"></svg></div>
-<div class="legend"><span><i style="background:var(--mut)"></i>Инерция -1,6%</span><span><i style="background:#cfe3d7"></i>Цель стратегии</span><span><i style="background:var(--acc)"></i>Ваш сценарий</span></div>
+<div class="legend"><span><i style="background:var(--mut)"></i>Инерция</span><span><i style="background:#cfe3d7"></i>Цель стратегии</span><span><i style="background:var(--acc)"></i>Ваш сценарий</span></div>
 </div>
 </div>
 </div>
@@ -218,7 +220,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 <div class="stats" id="pstats"></div>
 <div class="plist" id="plist"></div>
 </div>
-<p class="note">Как выбрана площадка: свободные от застройки земли (OSM) вне ориентировочных санитарных зон (~300 м от промзоны, ~100 м от молзавода, по проектам СЗЗ уточнить), вне подветренной зоны: полоса ~1 км к востоку от промзоны (среднегодовой ветер западный, станция Трубчевск), вне водоохранной зоны Судости (200 м) и зоны кладбищ, с подключением к существующим дорогам и улицам. Это концепция: собственность, ПЗЗ и сети проверяются при инвентаризации. Площади: дом ИЖС ~110 м², служебная квартира ~45 м², 2,6 человека на домохозяйство.</p>
+<p class="note">Как выбрана площадка: свободные от застройки земли (OSM) вне ориентировочных санитарных зон (~300 м от промзоны, ~100 м от молзавода, по проектам СЗЗ уточнить), вне подветренной зоны: полоса ~1 км к востоку от промзоны (среднегодовой ветер западный, станция Трубчевск), вне водоохранной зоны Судости (200 м) и зоны кладбищ, с подключением к существующим дорогам и улицам. Это концепция: собственность, ПЗЗ и сети проверяются при инвентаризации. Площади: дом ИЖС ~110 м², квартира в новом доме 40 м² (50 м² с общими площадями), при выкупе ~45 м², 2,6 человека на семью.</p>
 </div>
 </div>
 </section>
@@ -230,7 +232,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 <div class="mapbox"><svg id="cmap" role="img" aria-label="Куст сел: школы, сады, ФАП и маршруты"></svg><div class="legend" id="clegend"></div></div>
 <div>
 <div class="card"><h2 id="cl-title"></h2><div class="stats" id="cl-stats"></div><ul class="mlist" id="cl-list"></ul></div>
-<p class="note">Расстояния по дорогам OSM (с полевыми дорогами), время автобуса при 35 км/ч. Кадры ФАП - по сайту ГБУЗ «Погарская ЦРБ». Население - теги OSM. Дети по селам в открытых данных не публикуются, поэтому охват садом считаем по всем жителям.</p>
+<p class="note">Здесь два куста из шести, где появляются дошкольные группы (всего: Суворово, Стечна, Бобрик, Мадеевка, Долботово, Сопычи). Все 5 маршрутов школьного автобуса и 2 социальных рейса П2 - в этих кустах. Расстояния по дорогам OSM (с полевыми дорогами), время автобуса при 35 км/ч. Кадры ФАП - по сайту ГБУЗ «Погарская ЦРБ». Население - теги OSM. Дети по селам в открытых данных не публикуются, поэтому охват садом считаем по всем жителям.</p>
 </div>
 </div>
 </section>
@@ -348,52 +350,72 @@ const find = () => { const q = $("#q").value.trim().toLowerCase().replace(/ё/g,
 $("#go").onclick = find; $("#q").addEventListener("keydown", e => { if (e.key === "Enter") find(); });
 
 /* ---------- scenarios ---------- */
-const POP = {1: 3232, 2: 5329, 3: 15678}, TOT = 25925, PTS = {1: 12, 2: 14, 3: 28}, OBJ = {1: 6, 2: 10, 3: 18};
-const EXP25 = 1320, SEC03 = 13.2, P25 = 27906;
-const PRE = {plan: {loc: 3.2, reg: 5.2, ent: 2.1, pt: 0.5, dm: -0.8}, noreg: {loc: 3.2, reg: 0, ent: 2.1, pt: 0.5, dm: -0.8}, cost: {loc: 3.2, reg: 5.2, ent: 2.1, pt: 0.8, dm: -0.8}, bad: {loc: 3.2, reg: 5.2, ent: 2.1, pt: 0.5, dm: -1.6}};
-const ids = ["loc", "reg", "ent", "pt", "dm"];
+const P25 = 27906, M2P = 96287;
+const INERT = {}, DIFF = y => 200 / 9 * (y - 2025) * (y - 2026) / 2;
+{ let p = P25; INERT[2025] = p; for (let i = 0; i < 10; i++) { p += -285 - 15 * i / 9 - 150; INERT[2026 + i] = p; } }
+const PRE = {plan: {rule: 25, reg: 60, m2: 96287, dem: 2, ret: 50}, nokrst: {rule: 25, reg: 31, m2: 96287, dem: 2, ret: 50}, cost: {rule: 25, reg: 60, m2: 110730, dem: 2, ret: 50}, dem: {rule: 25, reg: 60, m2: 96287, dem: 0.8, ret: 50}, out: {rule: 25, reg: 60, m2: 96287, dem: 2, ret: 0}};
+const ids = ["rule", "reg", "m2", "dem", "ret"];
 function setP(p){ ids.forEach(k => $("#" + k).value = PRE[p][k]); calc(); }
-
+const r1 = x => Math.round(x * 10) / 10;
+let lastK = 1;
 function calc(){
-  const g = k => +$("#" + k).value, loc = g("loc"), reg = g("reg"), ent = g("ent"), pt = g("pt"), dm = g("dm");
-  $("#o-loc").textContent = fmt(loc, 1) + " млн"; $("#o-reg").textContent = fmt(reg, 1) + " млн"; $("#o-ent").textContent = fmt(ent, 1) + " млн";
-  $("#o-pt").textContent = fmt(pt, 2) + " млн"; $("#o-dm").textContent = (dm > 0 ? "+" : "") + fmt(dm, 1) + "%";
-  const funds = 4 * (loc + reg + ent); let left = funds - 4.8, covered = 0; const done = {};
-  [1, 2, 3].forEach(s => { const c = PTS[s] * pt + OBJ[s] * 0.3; const f = Math.max(0, Math.min(1, left / c)); done[s] = f; covered += f * POP[s]; left -= c; });
-  const cost = 4.8 + [1, 2, 3].reduce((a, s) => a + PTS[s] * pt + OBJ[s] * 0.3, 0);
-  const cov = covered / TOT * 100;
-  $("#cov").textContent = fmt(cov) + "%"; $("#cov").style.color = cov >= 90 ? "var(--grn)" : cov >= 80 ? "var(--amb)" : "var(--red)";
-  $("#bars").innerHTML = [1, 2, 3].map(s => `<div class="bar"><span>Этап ${s}</span><div><span style="width:${done[s] * 100}%;background:${ST[s][1]}"></span></div><em>${fmt(done[s] * 100)}%</em></div>`).join("");
-  const r35 = v => Math.round(v / 100) / 10;
-  const share = (SEC03 + loc + reg + ent) / EXP25 * 100, p30 = P25 * (1 + dm / 100) ** 5, p35 = P25 * (1 + dm / 100) ** 10;
-  const L = [[cov >= 90 ? "grn" : cov >= 80 ? "amb" : "red", "Охват к 2030 г. (цель 90%)", fmt(cov) + "%"],
-    [funds >= cost - 0.05 ? "grn" : funds >= cost * 0.9 ? "amb" : "red", `Деньги на 2027-2030 / нужно`, fmt(funds) + " / " + fmt(cost) + " млн"],
-    ["grn", "Раздел 03 в расходах (было 1,0%)", fmt(share, 1) + "%"],
-    [r35(p35) >= 25.8 ? "grn" : r35(p35) >= 24.8 ? "amb" : "red", "Население 2035 (цель 25,8 тыс.)", fmt(p35 / 1000, 1) + " тыс."]];
+  const g = k => +$("#" + k).value, rule = g("rule"), reg = g("reg"), m2 = g("m2"), dem = g("dem"), ret = g("ret");
+  $("#o-rule").textContent = fmt(rule) + " млн"; $("#o-reg").textContent = fmt(reg) + "%"; $("#o-m2").textContent = fmt(m2) + " руб.";
+  $("#o-dem").textContent = fmt(dem, 1); $("#o-ret").textContent = fmt(ret) + " чел.";
+  const pr = m2 / 1e6, buy = r1(360 * pr), house = r1(1600 * pr) / 2, infra = 81.5, need = buy + 2 * house + infra;
+  const cap = rule * 4, p3l = Math.min(12.6, cap), p2l = Math.min(31.5, cap - p3l), p1cap = cap - p3l - p2l;
+  const ls = Math.max(0, 1 - reg / 100 - 0.2), spendMax = ls > 0 ? p1cap / ls : Infinity;
+  let left = spendMax; const f = {};
+  [["buy", buy], ["h1", house], ["inf", infra], ["h2", house]].forEach(([k, c]) => { f[k] = Math.max(0, Math.min(1, left / c)); left -= c * f[k]; });
+  const spent = buy * f.buy + house * (f.h1 + f.h2) + infra * f.inf;
+  const fl30 = Math.round(8 * f.buy + 16 * f.h1 + 16 * f.h2), pl30 = Math.round(64 * f.inf * Math.min(1, dem));
+  const lowDem = dem < 1.5, gapSmall = spendMax >= need * 0.9;
+  const fl35 = Math.min(68, fl30 + 20 + (gapSmall ? 40 - fl30 : 0) + (lowDem ? 8 : 0));
+  const west = !lowDem && f.inf > 0.999 ? 72 : 0, hh35 = fl35 + pl30 + west;
+  const k = (hh35 * 2.6 + ret * 9.8) / 1000; lastK = k;
+  const p35 = INERT[2035] + DIFF(2035) * k, w30 = Math.round(3368 + fl30 + 0.5 * pl30);
+  const cov = 93 * Math.min(1, p3l / 12.6), grp = Math.round(6 * Math.max(0, Math.min(1, p2l / 31.5)));
+  const loc = p3l + p2l + spent * ls;
+  const P = [["П1 Жилье", spent * reg / 100, spent * 0.2, spent * ls], ["П2 Села", 40.5, 0, p2l], ["П3 Защита", 21, 8.4, p3l]];
+  const tot = P.reduce((a, r) => a + r[1] + r[2] + r[3], 0), mx = 300;
+  const col = v => v >= 24450 ? "var(--grn)" : v >= 24000 ? "var(--amb)" : "var(--red)";
+  $("#cov").textContent = fmt(p35 / 1000, 1) + " тыс."; $("#cov").style.color = col(p35);
+  $("#bars").innerHTML = P.map(([n, a, b, c]) => `<div class="bar"><span>${n}</span><div style="display:flex">${[[a, "var(--s3)"], [b, "var(--amb)"], [c, "var(--acc)"]].map(([v, cl]) => `<span style="width:${v / mx * 100}%;background:${cl}"></span>`).join("")}</div><em>${fmt(a + b + c, 1)}</em></div>`).join("")
+    + `<div class="bar"><span><b>Всего, млн</b></span><div style="background:none"></div><em><b>${fmt(tot, 1)}</b></em></div>`;
+  const L = [[col(p35).slice(6, -1), "Население 2035 (цель не меньше 24,5 тыс.)", fmt(p35 / 1000, 1) + " тыс."],
+    [w30 >= 3440 ? "grn" : w30 >= 3400 ? "amb" : "red", "Работники организаций 2030 (цель не меньше 3 440)", fmt(w30)],
+    [fl30 >= 40 ? "grn" : fl30 >= 30 ? "amb" : "red", "Служебные квартиры к 2030 г. (план 40)", fmt(fl30)],
+    [pl30 >= 64 ? "grn" : pl30 >= 40 ? "amb" : "red", "Участки ИЖС к 2030 г. (план 64)", fmt(pl30)],
+    [loc <= cap + 0.05 ? "grn" : "red", `Местный бюджет 2027-2030 / лимит правила`, fmt(loc, 1) + " / " + fmt(cap) + " млн"],
+    [cov >= 92.9 ? "grn" : cov >= 80 ? "amb" : "red", "Охват оповещением 2030 (цель 93%)", fmt(cov) + "%"]];
   $("#lights").innerHTML = L.map(([c, t, v]) => `<div class="light"><i style="background:var(--${c})"></i><span>${t}</span><b>${v}</b></div>`).join("");
   let tr = [];
-  if (reg === 0) tr.push("Сработал триггер «Нет областной субсидии»: этап 1 за счет местного бюджета и предприятий, этап 3 сдвигается за 2030 г.");
-  if (cov < 80) tr.push("Охват ниже плана на 10 п.п. и более: пересмотр графика, в малых и дальних селах - SMS и старосты.");
-  if (r35(p35) < 25.8) tr.push("Население ниже цели 2035 г.: пересмотр пакета мер П2 и П3 (кадры, жилье, «Возвращение в Погар»).");
+  if (reg < 50) tr.push("«Погар не включен в КРСТ»: строим один дом вместо двух на деньги предприятий и бюджетного правила, «Южный» делаем по очередям.");
+  if (m2 >= M2P * 1.15 - 1) tr.push("«Норматив за м² вырос на 15%»: второй дом строим на год дольше, но квартир не меньше.");
+  if (lowDem) tr.push("«Меньше 1,5 заявки на участок»: переносим часть денег в служебный фонд, квартал «Западный» откладываем.");
+  if (ret < 25 || w30 < 3400) tr.push("«Отток работников не замедлился»: пересматриваем квоты в соглашениях, в первую очередь медики и педагоги.");
+  if (cov < 92.9 || grp < 6) tr.push(`Правила не хватает на П2 и П3: охват оповещением ${fmt(cov)}%, дошкольных групп ${grp} из 6.`);
   $("#trig").innerHTML = tr.length ? "<b>Корректировка: </b>" + tr.map(esc).join(" ") : "<b>Корректировка не нужна:</b> показатели в пределах плана.";
-  drawPop(dm);
+  drawPop(k);
 }
 
 const popSvg = $("#pop");
-let lastDm = -0.8;
-function drawPop(dm){
-  lastDm = dm; const W = popSvg.clientWidth, H = popSvg.clientHeight; if (!W) return;
+let lastDm = 1;
+function drawPop(k){
+  lastDm = k; const W = popSvg.clientWidth, H = popSvg.clientHeight; if (!W) return;
   const pad = {l: 44, r: 58, t: 14, b: 28}, yrs = [...Array(11)].map((_, i) => 2025 + i);
-  const lo = 21, hi = 28.5, X = y => pad.l + (y - 2025) / 10 * (W - pad.l - pad.r), Y = v => pad.t + (hi - v) / (hi - lo) * (H - pad.t - pad.b);
-  const line = r => yrs.map((y, i) => `${i ? "L" : "M"}${X(y).toFixed(1)},${Y(P25 * (1 + r / 100) ** (y - 2025) / 1000).toFixed(1)}`).join("");
+  const lo = 22, hi = 28.5, X = y => pad.l + (y - 2025) / 10 * (W - pad.l - pad.r), Y = v => pad.t + (hi - v) / (hi - lo) * (H - pad.t - pad.b);
+  const val = (y, kk) => (INERT[y] + DIFF(y) * kk) / 1000;
+  const line = kk => yrs.map((y, i) => `${i ? "L" : "M"}${X(y).toFixed(1)},${Y(val(y, kk)).toFixed(1)}`).join("");
   const grid = [22, 24, 26, 28].map(v => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pad.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text>`).join("");
   const xt = (W < 360 ? [2025, 2030, 2035] : [2025, 2027, 2029, 2031, 2033, 2035]).map(y => `<text x="${X(y)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mut)">${y}</text>`).join("");
-  const tgt = [[2030, 26.8], [2035, 25.8]].map(([y, v]) => `<circle cx="${X(y)}" cy="${Y(v)}" r="5" fill="#cfe3d7"/>`).join("");
-  const end = P25 * (1 + dm / 100) ** 10 / 1000;
-  popSvg.innerHTML = `${grid}${xt}<path d="${line(-1.6)}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/>
-    <path d="${line(-0.8)}" fill="none" stroke="#cfe3d7" stroke-width="1.5"/>${tgt}
-    <path d="${line(dm)}" fill="none" stroke="var(--acc)" stroke-width="3.5"/>
-    <text x="${X(2035) + 6}" y="${Y(end) + 4}" font-size="13" font-weight="700" fill="var(--acc)">${fmt(end, 1)}</text>`;
+  const tgt = [[2030, 25.9], [2035, 24.5]].map(([y, v]) => `<circle cx="${X(y)}" cy="${Y(v)}" r="5" fill="#cfe3d7"/>`).join("");
+  const end = val(2035, k);
+  popSvg.innerHTML = `${grid}${xt}<path d="${line(0)}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="${X(2035) + 6}" y="${Y(val(2035, 0)) + 4}" font-size="12" fill="var(--mut)">${fmt(val(2035, 0), 1)}</text>
+    <path d="${line(1)}" fill="none" stroke="#cfe3d7" stroke-width="1.5"/>${tgt}
+    <path d="${line(k)}" fill="none" stroke="var(--acc)" stroke-width="3.5"/>
+    <text x="${X(2035) + 6}" y="${Y(end) - 6}" font-size="13" font-weight="700" fill="var(--acc)">${fmt(end, 1)}</text>`;
 }
 const ro = new ResizeObserver(() => drawPop(lastDm)); ro.observe(popSvg);
 ids.forEach(k => $("#" + k).addEventListener("input", calc));
@@ -429,10 +451,10 @@ document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => setP(b.data
   const westAt = y => ({2032: 18, 2033: 36, 2034: 54, 2035: 72})[y] ?? 0;
   const AMI = {hospital: ["ЦРБ", "#ffffff"], school: ["Школа", "var(--s3)"], kindergarten: ["Детский сад", "var(--s2)"], townhall: ["Администрация", "var(--mut)"], works: ["Молочный завод", "var(--amb)"], bus_station: ["Автостанция", "var(--mut)"]};
   const PL = [
-    {k: "south", c: "var(--s1)", t: "Квартал «Южный», 64 участка (2027-2030)", d: "Четыре квартала по 16 участков с улицами по периметру. Новые улицы выходят на дорогу на запад, на объездную на юг и на существующую улицу на восток. За санитарной зоной промзоны, сбоку от нее по ветру, 1-1,5 км до фабрики и центра."},
-    {k: "west", c: "var(--s3)", t: "Квартал «Западный», 72 участка (2031-2035)", d: "Вторая очередь: шесть кварталов по 12 участков вдоль направления существующей сетки улиц, с выездами на ее улицы. С наветренной стороны от промзоны, вне ее санитарной зоны."},
-    {k: "houses", c: "var(--acc)", t: "Два дома специалистов по 16 квартир", d: "2028 и 2030 гг. В центре у администрации и школ, на свободных участках у существующих улиц, вне санитарной зоны. Служебный найм для врачей, учителей и специалистов предприятий."},
-    {k: "buy", c: "#cfe3d7", t: "Выкуп квартир на вторичном рынке", d: "8 квартир в 2027 г., затем по 4 в год. Быстрый старт фонда, пока строятся дома."},
+    {k: "south", c: "var(--s1)", t: "Квартал «Южный», 64 участка (2028-2030)", d: "Четыре квартала по 16 участков с улицами по периметру. Новые улицы выходят на дорогу на запад, на объездную на юг и на существующую улицу на восток: 3,1 км улиц с водой, газом и светом. За пределами санитарных зон промзоны, при западном ветре дым сюда не доходит; 1-1,5 км до фабрики и центра."},
+    {k: "west", c: "var(--s3)", t: "Квартал «Западный», 72 участка (2032-2035)", d: "Вторая очередь на краю существующей улицы: шесть кварталов по 12 участков с выездами на ее улицы. С наветренной стороны от промзоны, вне ее санитарной зоны. Запускаем, если на «Южный» будет спрос."},
+    {k: "houses", c: "var(--acc)", t: "Два дома специалистов по 16 квартир", d: "32 квартиры, 2028-2030 гг. В центре, рядом с ЦРБ и школами, на свободных участках у существующих улиц, вне санитарной зоны. Служебный найм для фельдшеров ФАП, педагогов и специалистов предприятий."},
+    {k: "buy", c: "#cfe3d7", t: "Выкуп квартир на вторичном рынке", d: "8 квартир в 2027 г.: быстрый старт фонда, пока строятся дома. Вместе с домами - 40 квартир к 2030 г., 60 к 2035 г."},
     {k: "lim", c: "var(--red)", t: "Где не строим", d: "Санитарная зона промзоны (~300 м) и молочного завода (~100 м), подветренная зона - полоса ~1 км к востоку от промзоны, водоохранная зона Судости (200 м), зона кладбищ (100 м)."}];
   let sel = null;
   m.innerHTML = `<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#f2b33d" stroke-width="2.4" opacity=".75"/></pattern>
@@ -475,7 +497,7 @@ document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => setP(b.data
     document.querySelectorAll("#pmap .hzS").forEach(r => tog(r, +r.dataset.i < sN));
     document.querySelectorAll("#pmap .hzW").forEach(r => tog(r, +r.dataset.i < wN));
     document.querySelectorAll("#pmap .hs").forEach(g => tog(g, +g.dataset.i === 0 ? y >= 2028 : y >= 2030));
-    const m2 = hN * 110 + f * 45, ppl = Math.round((hN + f) * 2.6);
+    const fh = (y >= 2028 ? 16 : 0) + (y >= 2030 ? 16 : 0), m2 = hN * 110 + fh * 50 + (f - fh) * 45, ppl = Math.round((hN + f) * 2.6);
     $("#pstats").innerHTML = y === 2026
       ? `<div class="stat"><b>9,4 тыс.</b><span>жителей Погара</span></div><div class="stat"><b>78 м²</b><span>ввод жилья на 1000 жителей района, 2025 г. (в 2022 г. 223)</span></div><div class="stat"><b>91</b><span>семья в очереди на жилье</span></div>`
       : `<div class="stat"><b style="color:var(--s1)">${hN}</b><span>новых домов ИЖС</span></div><div class="stat"><b style="color:var(--acc)">${f}</b><span>служебных квартир</span></div><div class="stat"><b>≈${fmt(ppl)}</b><span>жителей в новом жилье, ${fmt(m2 / 1000, 1)} тыс. м²</span></div>`;
@@ -511,12 +533,12 @@ document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => setP(b.data
   const ME = {
     border: [
       ["С+", "var(--s1)", "Дошкольная группа при школе в Сопычах", "Сад перестает быть в 13-18 км для Сопычей, Случовска, Гориц и Чаус: группа в 2-6 км.", "район сам"],
-      ["А", "var(--acc)", "Три маршрута школьного автобуса", "", "район сам: подвоз"],
+      ["А", "var(--acc)", "Три маршрута школьного автобуса", "", "район: подвоз; автобусы - областная программа"],
       ["Ф", "var(--grn)", "Свои медики в Сопычах и Витемле", "Сопычи: фельдшер со служебной квартирой от района вместо совместителя. Витемля: фельдшер вместо медсестры по «Земскому фельдшеру» (1 млн руб. с 2027 г.).", "район + ЦРБ и область"],
       ["Р", "#e8f3ec", "Социальный рейс к ЦРБ 2 раза в неделю", "До ЦРБ сейчас 25-38 минут на машине; у пожилых машины часто нет.", "район сам: перевозки между поселениями"]],
     inner: [
       ["С+", "var(--s1)", "Дошкольная группа при школе в Стечне", "В Стечне школа есть, а до сада 5,8 км; из Лосевки, Поперечного и Дубровы 5-8 км.", "район сам"],
-      ["А", "var(--acc)", "Два маршрута школьного автобуса", "", "район сам: подвоз"],
+      ["А", "var(--acc)", "Два маршрута школьного автобуса", "", "район: подвоз; автобусы - областная программа"],
       ["Ф", "var(--grn)", "Свой фельдшер в Бугаевке", "Сейчас один работник на два пункта. Служебная квартира от района и «Земский фельдшер».", "район + ЦРБ и область"],
       ["Р", "#e8f3ec", "Социальный рейс к ЦРБ", "Через Стечну и Бугаевку в Погар, 2 раза в неделю.", "район сам: перевозки между поселениями"]]};
   const FIX = {border: ["Сопычи", "Витемля"], inner: ["Бугаевка"]};
@@ -608,7 +630,7 @@ document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => setP(b.data
   $("#slegend").innerHTML = [["Уличное оповещение, 2027", "var(--s1)"], ["2028", "var(--s2)"], ["2029-2030", "var(--s3)"], ["Защищенная школа или сад", "var(--acc)"], ["Староста безопасности (село меньше 100 жителей)", "#e8f3ec"]].map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join("");
   $("#slist").innerHTML = [
     ["С", "var(--s1)", "Уличное оповещение от границы вглубь", "Громкоговорители и сирены, подключенные к региональной системе: работают без интернета. 2027 - 10-км полоса, 2028 - 10-20 км, 2029 - остальные села, 2030 - Погар.", "район сам: муниципальная система оповещения (28-ФЗ, ст. 8)"],
-    ["Щ", "var(--acc)", "Укрытия и защита входов в школах и садах", "Вместе с точкой оповещения в том же селе: школа или сад получает укрытие и защиту подходов.", "район сам: муниципальные учреждения"],
+    ["Щ", "var(--acc)", "Укрытия и защита входов в школах и садах", "Все 21 село со школой или садом, по этапам вместе с оповещением: укрытие и защита подходов, около 0,5 млн руб. на объект. В Горицах уличной точки нет, там защиту дополняет староста.", "район сам: муниципальные учреждения"],
     ["◆", "#e8f3ec", "Старосты безопасности", "В малых селах уличную точку не ставим: староста с рацией и SMS-оповещение. Учения 2 раза в год.", "район и сельские поселения"],
   ].map(([ic, c, t, d, who]) => `<li><div class="ic" style="background:${c}">${ic}</div><div><b>${esc(t)}</b><span>${esc(d)}</span><br><em>${esc(who)}</em></div></li>`).join("");
   let cur = 2026;
@@ -645,7 +667,7 @@ function show(h){
   TABS.forEach(t => { $("#v-" + t).hidden = h !== t; $("#t-" + t).setAttribute("aria-selected", h === t); });
   if (h === "scenarii") drawPop(lastDm);
 }
-const LBL = {karta: "<small>107 сел · 3 этапа</small>Карта района", scenarii: "<small>деньги · охват · население</small>Сценарии", pogar: "<small>П1 · жилье для тех, кто работает</small>Погар 2035", sela: "<small>П2 · школа, сад, ФАП, автобус</small>Села", bezop: "<small>П3 · сигнал, укрытия, старосты</small>Безопасность"};
+const LBL = {karta: "<small>107 сел · 3 этапа</small>Карта района", scenarii: "<small>деньги · жилье · население</small>Сценарии", pogar: "<small>П1 · Дом рядом с работой</small>Погар 2035", sela: "<small>П2 · Опорная сеть сел</small>Села", bezop: "<small>П3 · оповещение, защита, старосты</small>Жизнь под защитой"};
 function route(){
   const h = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "karta";
   if (first) { first = false; show(h); return; }
